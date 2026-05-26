@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeebCraft | Premium Mechanical Keyboards & Artisans</title>
+  
+  <!-- Meta Descriptions for SEO -->
+  <meta name="description" content="Khám phá KeebCraft - Cửa hàng trực tuyến chuyên phân phối bàn phím cơ custom, keycap nghệ thuật và phụ kiện cao cấp. Trải nghiệm dịch vụ tuyệt vời cho thành viên.">
+  <meta name="keywords" content="bàn phím cơ, custom keyboard, keycap, custom switch, phụ kiện bàn phím">
+  <meta name="author" content="KeebCraft Team">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyber: {
+              dark: '#0f172a',
+              slate: '#1e293b',
+              gray: '#334155',
+              cyan: '#06b6d4',
+              pink: '#ec4899',
+              gold: '#fbbf24'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Swiper.js CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#0f172a] text-slate-100 flex flex-col min-h-screen">
+
+  <!-- Background decorative glow spots -->
+  <div class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none -z-10">
+    <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-cyan-900/10 blur-[120px] pulse-glow"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-pink-900/10 blur-[120px] pulse-glow" style="animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Premium Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full glass-panel-heavy border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="#" onclick="app.navigate('home'); return false;" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-pink-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:rotate-6 transition-transform duration-300">
+          <i class="fa-solid fa-keyboard text-[#0f172a] text-xl"></i>
+        </div>
+        <div>
+          <span class="text-2xl font-extrabold tracking-wider bg-gradient-to-r from-cyan-400 to-pink-500 bg-clip-text text-transparent">KEEBCRAFT</span>
+          <span class="block text-[10px] text-slate-400 font-medium tracking-widest uppercase">Artisan Boutique</span>
+        </div>
+      </a>
+
+      <!-- Search Bar (Header Desk) -->
+      <div class="hidden md:flex flex-1 max-w-md mx-8">
+        <form onsubmit="app.handleSearchSubmit(event)" class="relative w-full">
+          <input type="text" id="header-search" placeholder="Tìm kiếm phím cơ, keycaps..." class="w-full bg-slate-900/80 border border-slate-700 focus:border-cyan-500 rounded-full px-5 py-2.5 pl-12 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 transition-all duration-300">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <button type="submit" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-cyan-400 text-xs px-3 py-1.5 rounded-full transition-all">Tìm</button>
+        </form>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-8">
+        <a href="#" id="nav-home" onclick="app.navigate('home'); return false;" class="text-sm font-medium hover:text-cyan-400 transition-colors duration-300 active text-cyan-400">Trang Chủ</a>
+        <a href="#" id="nav-shop" onclick="app.navigate('shop'); return false;" class="text-sm font-medium hover:text-cyan-400 transition-colors duration-300">Cửa Hàng</a>
+        <a href="#" onclick="app.navigate('shop', {category: 'Keyboards'}); return false;" class="text-sm font-medium hover:text-cyan-400 transition-colors duration-300">Bàn Phím</a>
+        <a href="#" onclick="app.navigate('shop', {category: 'Keycaps'}); return false;" class="text-sm font-medium hover:text-cyan-400 transition-colors duration-300">Keycaps</a>
+      </nav>
+
+      <!-- Action Area -->
+      <div class="flex items-center gap-4 sm:gap-6">
+        
+        <!-- Search Trigger Mobile -->
+        <button onclick="app.toggleMobileSearch()" class="md:hidden text-slate-300 hover:text-cyan-400 text-xl transition-colors">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <!-- Shopping Cart Trigger -->
+        <button onclick="app.toggleCartDrawer(true)" id="cart-btn" class="relative p-2.5 rounded-full bg-slate-900/80 border border-slate-800 hover:border-cyan-500 text-slate-300 hover:text-cyan-400 hover:scale-105 transition-all duration-300 shadow-md">
+          <i class="fa-solid fa-bag-shopping text-lg"></i>
+          <span id="cart-count" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-[10px] font-extrabold flex items-center justify-center text-white scale-0 transition-transform duration-300">0</span>
+        </button>
+
+        <!-- User Authentication Section -->
+        <div id="user-nav-section" class="flex items-center">
+          <!-- Dynamically inserted Guest login button or User avatar menu -->
+          <button onclick="app.openLoginModal()" class="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-slate-700 hover:border-cyan-400 text-slate-300 hover:text-cyan-400 font-medium text-sm transition-all duration-300 shadow-md">
+            <i class="fa-solid fa-user-astronaut text-sm"></i>
+            <span>Đăng Nhập</span>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button onclick="app.toggleMobileMenu()" class="lg:hidden text-slate-300 hover:text-cyan-400 text-xl transition-colors">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Mobile Search Dropdown -->
+    <div id="mobile-search-bar" class="hidden md:hidden glass-panel border-b border-slate-800 px-4 py-3">
+      <form onsubmit="app.handleSearchSubmit(event)" class="relative">
+        <input type="text" id="mobile-search" placeholder="Tìm phím cơ, keycaps..." class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-500 rounded-full px-5 py-2.5 pl-12 text-sm text-slate-100 placeholder-slate-400 focus:outline-none">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <button type="submit" class="absolute right-2 top-1/2 -translate-y-1/2 bg-slate-800 text-slate-300 text-xs px-3 py-1.5 rounded-full">Tìm</button>
+      </form>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden fixed top-20 left-0 w-full h-[calc(100vh-80px)] bg-slate-950/95 backdrop-blur-lg flex flex-col p-6 gap-6 z-50 border-t border-slate-800">
+      <a href="#" onclick="app.navigate('home'); app.toggleMobileMenu(); return false;" class="text-lg font-semibold hover:text-cyan-400 transition-all border-b border-slate-800/80 pb-2">Trang Chủ</a>
+      <a href="#" onclick="app.navigate('shop'); app.toggleMobileMenu(); return false;" class="text-lg font-semibold hover:text-cyan-400 transition-all border-b border-slate-800/80 pb-2">Cửa Hàng</a>
+      <a href="#" onclick="app.navigate('shop', {category: 'Keyboards'}); app.toggleMobileMenu(); return false;" class="text-lg font-semibold hover:text-cyan-400 transition-all border-b border-slate-800/80 pb-2">Bàn Phím Cơ</a>
+      <a href="#" onclick="app.navigate('shop', {category: 'Keycaps'}); app.toggleMobileMenu(); return false;" class="text-lg font-semibold hover:text-cyan-400 transition-all border-b border-slate-800/80 pb-2">Keycaps</a>
+      <a href="#" onclick="app.navigate('shop', {category: 'Accessories'}); app.toggleMobileMenu(); return false;" class="text-lg font-semibold hover:text-cyan-400 transition-all border-b border-slate-800/80 pb-2">Phụ Kiện</a>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main id="app-viewport" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 transition-opacity duration-300">
+    <!-- Dynamic templates (Home, Shop, Detail, Profile) will load here -->
+    <div class="flex items-center justify-center min-h-[50vh]">
+      <div class="flex flex-col items-center gap-3">
+        <div class="w-12 h-12 border-4 border-cyan-500 border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-slate-400 font-medium text-sm">Đang tải vũ trụ KeebCraft...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Premium Footer -->
+  <footer class="bg-slate-950 border-t border-slate-800 py-12 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+      
+      <!-- Footer Logo and Bio -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-pink-500 flex items-center justify-center">
+            <i class="fa-solid fa-keyboard text-[#0f172a] text-sm"></i>
+          </div>
+          <span class="text-xl font-bold bg-gradient-to-r from-cyan-400 to-pink-500 bg-clip-text text-transparent">KEEBCRAFT</span>
+        </div>
+        <p class="text-slate-400 text-xs leading-relaxed">
+          Đem tính nghệ thuật và cá nhân hóa tối thượng lên bàn làm việc của bạn. Chuyên cung cấp các linh kiện bàn phím cơ custom được lựa chọn thủ công tinh xảo nhất.
+        </p>
+        <div class="flex gap-4">
+          <a href="#" class="w-8 h-8 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:border-cyan-400 text-slate-400 hover:text-cyan-400 transition-all"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:border-pink-400 text-slate-400 hover:text-pink-400 transition-all"><i class="fa-brands fa-instagram text-sm"></i></a>
+          <a href="#" class="w-8 h-8 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:border-cyan-400 text-slate-400 hover:text-cyan-400 transition-all"><i class="fa-brands fa-discord text-sm"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div>
+        <h4 class="text-sm font-semibold text-slate-200 uppercase tracking-widest mb-4">Sản Phẩm</h4>
+        <ul class="space-y-2 text-xs text-slate-400">
+          <li><a href="#" onclick="app.navigate('shop', {category: 'Keyboards'}); return false;" class="hover:text-cyan-400 transition-colors">Bàn Phím Cơ</a></li>
+          <li><a href="#" onclick="app.navigate('shop', {category: 'Keycaps'}); return false;" class="hover:text-cyan-400 transition-colors">Keycap Nghệ Thuật</a></li>
+          <li><a href="#" onclick="app.navigate('shop', {category: 'Accessories'}); return false;" class="hover:text-cyan-400 transition-colors">Custom Cable & Switch</a></li>
+          <li><a href="#" onclick="app.navigate('shop', {featured: 'true'}); return false;" class="hover:text-cyan-400 transition-colors">Sản Phẩm Nổi Bật</a></li>
+        </ul>
+      </div>
+
+      <!-- Customer Support -->
+      <div>
+        <h4 class="text-sm font-semibold text-slate-200 uppercase tracking-widest mb-4">Hỗ Trợ</h4>
+        <ul class="space-y-2 text-xs text-slate-400">
+          <li><a href="#" class="hover:text-cyan-400 transition-colors">Chính sách bảo hành</a></li>
+          <li><a href="#" class="hover:text-cyan-400 transition-colors">Hướng dẫn build phím</a></li>
+          <li><a href="#" class="hover:text-cyan-400 transition-colors">Thử giọng gõ Switch</a></li>
+          <li><a href="#" class="hover:text-cyan-400 transition-colors">Liên hệ / Hợp tác</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div>
+        <h4 class="text-sm font-semibold text-slate-200 uppercase tracking-widest mb-4">Nhận Ưu Đãi</h4>
+        <p class="text-slate-400 text-xs mb-3 leading-relaxed">Đăng ký email để nhận thông tin về các đợt Group Buy mới nhất.</p>
+        <form onsubmit="event.preventDefault(); app.showToast('Đăng ký email nhận tin thành công!', 'success');" class="flex gap-2">
+          <input type="email" required placeholder="Email của bạn..." class="bg-slate-900 border border-slate-800 text-xs px-3 py-2 rounded focus:outline-none focus:border-cyan-500 flex-1">
+          <button type="submit" class="btn-neon-cyan px-3 rounded text-slate-900 font-bold text-xs"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+      </div>
+
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+      <p>&copy; 2026 KeebCraft Custom Keyboards. Bản quyền được bảo lưu.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-slate-300">Điều khoản dịch vụ</a>
+        <a href="#" class="hover:text-slate-300">Chính sách bảo mật</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Shopping Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden pointer-events-none hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+    <div class="absolute inset-0 overflow-hidden">
+      
+      <!-- Backdrop overlay -->
+      <div onclick="app.toggleCartDrawer(false)" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity pointer-events-auto cursor-pointer"></div>
+
+      <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+        <div class="pointer-events-auto w-screen max-w-md">
+          <div class="flex h-full flex-col bg-slate-950/95 border-l border-slate-800 shadow-2xl relative">
+            
+            <!-- Glow background -->
+            <div class="absolute top-0 right-0 w-48 h-48 bg-pink-500/10 rounded-full blur-[80px] -z-10"></div>
+            <div class="absolute bottom-0 left-0 w-48 h-48 bg-cyan-500/10 rounded-full blur-[80px] -z-10"></div>
+            
+            <!-- Cart Header -->
+            <div class="px-6 py-6 border-b border-slate-800/80 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-cart-shopping text-cyan-400 text-lg"></i>
+                <h2 class="text-lg font-bold text-slate-100" id="slide-over-title">Giỏ Hàng Của Bạn</h2>
+              </div>
+              <button onclick="app.toggleCartDrawer(false)" class="p-1 rounded-full text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition-all">
+                <i class="fa-solid fa-xmark text-lg px-1.5 py-0.5"></i>
+              </button>
+            </div>
+
+            <!-- Cart Body (Scrollable items) -->
+            <div class="flex-1 overflow-y-auto px-6 py-4" id="cart-items-container">
+              <!-- Dynamically populated cart items or empty state -->
+            </div>
+
+            <!-- Checkout / Pricing Footer -->
+            <div class="border-t border-slate-800/80 px-6 py-6 bg-slate-900/30 space-y-4">
+              
+              <!-- Promo / Member tier display -->
+              <div id="cart-promo-section" class="space-y-2">
+                <!-- Dynamically show membership tier discount active or welcome discount options -->
+              </div>
+
+              <!-- Price breakdown -->
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-sm text-slate-400">
+                  <span>Tạm tính</span>
+                  <span id="cart-subtotal">$0.00</span>
+                </div>
+                <div class="flex justify-between text-sm text-pink-400 hidden" id="cart-discount-row">
+                  <span id="cart-discount-label">Chiết khấu thành viên</span>
+                  <span id="cart-discount-value">-$0.00</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-slate-100 pt-2 border-t border-slate-800/60">
+                  <span>Tổng thanh toán</span>
+                  <span id="cart-total" class="text-cyan-400">$0.00</span>
+                </div>
+              </div>
+
+              <!-- Cart actions -->
+              <div class="pt-2">
+                <button onclick="app.handleCheckout()" id="checkout-btn" class="w-full btn-neon-cyan py-3.5 rounded-xl text-[#0f172a] font-bold tracking-wide flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                  <i class="fa-solid fa-credit-card"></i>
+                  <span>Tiến Hành Đăng Ký / Mua Hàng</span>
+                </button>
+                <div class="text-center mt-3">
+                  <a href="#" onclick="app.toggleCartDrawer(false); app.navigate('shop'); return false;" class="text-xs text-slate-400 hover:text-cyan-400 transition-colors">Tiếp tục chọn thêm sản phẩm</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authentication Modal (Login / Register) -->
+  <div id="login-modal" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden hidden">
+    <!-- Backdrop overlay -->
+    <div onclick="app.closeLoginModal()" class="absolute inset-0 bg-slate-950/80 backdrop-blur-md"></div>
+    
+    <!-- Modal Content -->
+    <div class="relative w-full max-w-md mx-4 glass-panel-heavy rounded-2xl border border-slate-700/80 shadow-2xl p-8 z-10 animate-fade-in overflow-hidden">
+      
+      <!-- Decorative background colors inside modal -->
+      <div class="absolute -top-12 -left-12 w-24 h-24 bg-cyan-500/20 rounded-full blur-2xl"></div>
+      <div class="absolute -bottom-12 -right-12 w-24 h-24 bg-pink-500/20 rounded-full blur-2xl"></div>
+      
+      <!-- Modal Header -->
+      <div class="relative flex items-center justify-between pb-6 border-b border-slate-800">
+        <h3 id="modal-title" class="text-xl font-bold text-slate-100">Đăng Nhập Thành Viên</h3>
+        <button onclick="app.closeLoginModal()" class="p-1 rounded-full text-slate-400 hover:text-slate-200 transition-all">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Tabs (Login vs Register) -->
+      <div class="flex border-b border-slate-800 mb-6">
+        <button onclick="app.switchAuthTab('login')" id="tab-login-btn" class="flex-1 py-3 text-sm font-semibold text-cyan-400 border-b-2 border-cyan-400 transition-colors">Đăng Nhập</button>
+        <button onclick="app.switchAuthTab('register')" id="tab-register-btn" class="flex-1 py-3 text-sm font-semibold text-slate-400 border-b-2 border-transparent hover:text-slate-200 transition-colors">Đăng Ký</button>
+      </div>
+
+      <!-- Auth Forms -->
+      <div id="auth-forms-container">
+        
+        <!-- Login Form -->
+        <form id="login-form" onsubmit="app.handleLoginSubmit(event)" class="space-y-4">
+          <div class="space-y-1">
+            <label for="login-email" class="text-xs font-semibold text-slate-300">Email thành viên</label>
+            <div class="relative">
+              <input type="email" id="login-email" required placeholder="member@keebcraft.com" class="w-full bg-slate-900 border border-slate-800 focus:border-cyan-500 rounded-lg px-4 py-2.5 pl-10 text-sm focus:outline-none">
+              <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between items-center">
+              <label for="login-password" class="text-xs font-semibold text-slate-300">Mật khẩu</label>
+              <a href="#" onclick="app.showToast('Gợi ý: Mật khẩu demo của tài khoản là password123', 'info'); return false;" class="text-[10px] text-cyan-400 hover:underline">Quên mật khẩu?</a>
+            </div>
+            <div class="relative">
+              <input type="password" id="login-password" required placeholder="••••••••" class="w-full bg-slate-900 border border-slate-800 focus:border-cyan-500 rounded-lg px-4 py-2.5 pl-10 text-sm focus:outline-none">
+              <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 py-1">
+            <input type="checkbox" id="login-remember" class="w-4 h-4 rounded bg-slate-900 border-slate-800 text-cyan-500 focus:ring-0">
+            <label for="login-remember" class="text-xs text-slate-400 select-none cursor-pointer">Ghi nhớ đăng nhập</label>
+          </div>
+
+          <!-- Demo Helper notice -->
+          <div class="p-3 bg-slate-900/60 border border-cyan-500/20 rounded-lg text-[11px] text-slate-400 leading-normal space-y-1">
+            <p class="font-semibold text-cyan-400"><i class="fa-solid fa-circle-info mr-1"></i> Tài khoản Demo mẫu:</p>
+            <p>• Email: <span class="text-slate-200">member@keebcraft.com</span> | Pass: <span class="text-slate-200">password123</span> (Hạng Vàng - Nhận giảm giá 10% tự động!)</p>
+            <p>• Email: <span class="text-slate-200">platinum@keebcraft.com</span> | Pass: <span class="text-slate-200">platinum123</span> (Hạng Bạch Kim - Nhận giảm giá 15% tự động!)</p>
+          </div>
+
+          <button type="submit" class="w-full btn-neon-cyan py-3 rounded-lg text-[#0f172a] font-bold text-sm tracking-wide shadow-lg shadow-cyan-500/20 transition-all">Đăng Nhập Ngay</button>
+        </form>
+
+        <!-- Register Form (Initially Hidden) -->
+        <form id="register-form" onsubmit="app.handleRegisterSubmit(event)" class="space-y-4 hidden">
+          <div class="space-y-1">
+            <label for="reg-name" class="text-xs font-semibold text-slate-300">Họ và Tên</label>
+            <div class="relative">
+              <input type="text" id="reg-name" required placeholder="Nguyễn Văn A" class="w-full bg-slate-900 border border-slate-800 focus:border-cyan-500 rounded-lg px-4 py-2.5 pl-10 text-sm focus:outline-none">
+              <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label for="reg-email" class="text-xs font-semibold text-slate-300">Địa chỉ Email</label>
+            <div class="relative">
+              <input type="email" id="reg-email" required placeholder="yourname@gmail.com" class="w-full bg-slate-900 border border-slate-800 focus:border-cyan-500 rounded-lg px-4 py-2.5 pl-10 text-sm focus:outline-none">
+              <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label for="reg-password" class="text-xs font-semibold text-slate-300">Mật khẩu</label>
+            <div class="relative">
+              <input type="password" id="reg-password" required placeholder="Tối thiểu 6 ký tự" class="w-full bg-slate-900 border border-slate-800 focus:border-cyan-500 rounded-lg px-4 py-2.5 pl-10 text-sm focus:outline-none">
+              <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label for="reg-confirm" class="text-xs font-semibold text-slate-300">Xác nhận mật khẩu</label>
+            <div class="relative">
+              <input type="password" id="reg-confirm" required placeholder="Nhập lại mật khẩu" class="w-full bg-slate-900 border border-slate-800 focus:border-cyan-500 rounded-lg px-4 py-2.5 pl-10 text-sm focus:outline-none">
+              <i class="fa-solid fa-circle-check absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full btn-neon-pink py-3 rounded-lg text-white font-bold text-sm tracking-wide shadow-lg shadow-pink-500/20 transition-all">Đăng Ký Thành Viên</button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Sound Engine (Loads switch click sounds) -->
+  <audio id="audio-click-linear" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav" preload="auto"></audio>
+  <audio id="audio-click-tactile" src="https://assets.mixkit.co/active_storage/sfx/936/936-84.wav" preload="auto"></audio>
+  <audio id="audio-click-clicky" src="https://assets.mixkit.co/active_storage/sfx/2039/2039-84.wav" preload="auto"></audio>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast-notification fixed bottom-6 left-6 z-50 flex items-center gap-3 px-5 py-3 rounded-xl border glass-panel shadow-2xl max-w-sm pointer-events-none">
+    <div id="toast-icon" class="w-8 h-8 rounded-lg flex items-center justify-center text-lg"></div>
+    <div>
+      <h4 id="toast-title" class="text-sm font-bold text-slate-100">Thông báo</h4>
+      <p id="toast-message" class="text-xs text-slate-400 mt-0.5">Nội dung thông báo</p>
+    </div>
+  </div>
+
+  <!-- Loading Overlay for transitions -->
+  <div id="loading-overlay" class="fixed inset-0 bg-[#0f172a]/80 backdrop-blur-sm z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="w-16 h-16 border-4 border-cyan-500 border-t-transparent rounded-full animate-spin"></div>
+  </div>
+
+  <!-- Swiper.js script dependency -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  
+  <!-- App Database Data Script -->
+  <script src="data.js"></script>
+
+  <!-- Core App Controller Script -->
+  <script src="app.js"></script>
+</body>
+</html>
